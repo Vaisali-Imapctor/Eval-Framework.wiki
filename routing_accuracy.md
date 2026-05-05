@@ -1,6 +1,4 @@
-import json
-
-def grade(response: str, expected_branch: str, **kwargs) -> dict:
+def grade(response: str, ground_truth: str, **kwargs) -> dict:
     """
     routing_accuracy evaluator for dba-orchestratorAgent.
     
@@ -12,6 +10,8 @@ def grade(response: str, expected_branch: str, **kwargs) -> dict:
         verdict: pass | block
         rationale: explanation of result
     """
+expected_branch = ground_truth
+
 
     # ── Step 1: Infer actual branch from response ──────────────────────────
     response_clean = response.strip() if response else ""
