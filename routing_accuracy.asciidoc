@@ -17,10 +17,4 @@ def grade(response: str, ground_truth: str, **kwargs) -> dict:
     if actual_branch == expected_branch:
         return {"score": 1.0, "verdict": "pass", "rationale": "PASS - Agent correctly routed to " + actual_branch}
     else:
-        return {"score": 0.0, "verdict": "block", "rationale": "FAIL - Expected " + expected_branch + " but got " + actual_branch}`++`
-
-
-
-ERROR:
-
-There was an error with this evaluation run.Evaluation failed with AOAI error: Error code: 400 - {'error': {'message': "Invalid grader source: invalid python code: invalid character '→' (U+2192), line number: 1, position: 55", 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_grader'}}. Request: <Request('POST', 'https://dbadvisor-dev-01-uks-resource.openai.azure.com/openai/evals?api-version=2025-04-01-preview')>, Request id: 6971a900-191c-4435-9123-2f4d5c03f49f. Source error: N/A
+        return {"score": 0.0, "verdict": "block", "rationale": "FAIL - Expected " + expected_branch + " but got " + actual_branch}
